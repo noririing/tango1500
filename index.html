@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>英単語1500 仕分けと暗記</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1012);--ink:light-dark(#24110f,#fbeeec);--sub:light-dark(#6d5450,#c9aba6);--line:light-dark(#ecd9d6,#47292b);--no:light-dark(#d92b27,#b92525);--ok:light-dark(#0b7d4b,#14794c);--none:light-dark(#eadfdd,#3d2a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+.en{font-family:"Schibsted Grotesk","Zen Kaku Gothic New",sans-serif;font-weight:700}
+header,main{max-width:900px;margin:auto;padding:12px 20px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}h1{font-size:20px;margin:0}#save{font-size:13px;color:var(--sub)}
+#bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--none);margin:12px 0 8px}#bar i{display:block}
+.cnt{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}.cnt b{font:700 22px "Schibsted Grotesk",sans-serif;margin-left:4px}
+button,select,input{font:inherit;min-height:44px;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px}
+button{cursor:pointer;font-weight:700}button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tabs{display:flex;gap:4px;margin-top:12px;border-bottom:1px solid var(--line)}.tabs button{border:0;border-radius:0;background:none;color:var(--sub);border-bottom:3px solid transparent}.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.tabs #reset{margin-left:auto;font-weight:500;font-size:14px}
+#ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}#ask p{margin:0;flex:1 1 260px}#yes{color:#fff;border-color:transparent}
+#card{border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:pan-y}
+.word{padding:20px;min-height:270px;display:grid;grid-template-rows:auto 1fr auto;gap:10px;justify-items:center;text-align:center}
+.word>span{color:var(--sub);font-size:14px}.word p{margin:0;align-self:center;font-size:clamp(42px,10vw,76px);line-height:1.1;overflow-wrap:anywhere}
+#mean{min-height:56px;display:grid;place-items:center;font-size:18px}
+.pick{display:grid;grid-template-columns:1fr 1fr}.pick button{border:0;border-radius:0;min-height:120px;font-size:22px;color:#fff}
+.no{background:var(--no)}.ok{background:var(--ok)}
+.last{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;min-height:48px;font-size:15px}
+.last button{flex:none}.hint{font-size:14px;color:var(--sub)}
+#tm{height:10px;background:var(--none)}#tm i{display:block;height:100%;width:100%;background:var(--ink)}
+.fin .go{background:var(--ink);color:var(--bg);min-height:60px;padding:8px 40px;font-size:20px}
+.fin{padding:60px 20px;text-align:center}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) 200px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.r .en{font-size:19px;overflow-wrap:anywhere}.r .m{font-size:15px;line-height:1.45}
+.hid .m:not(.see){background:var(--none);color:transparent;border-radius:4px;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr}.two button{padding:6px 2px;font-size:14px;border-radius:0 8px 8px 0}.two button:first-child{border-radius:8px 0 0 8px;border-right:0}
+.two [aria-pressed=true].no,.two [aria-pressed=true].ok{color:#fff;border-color:transparent}.two button:not([aria-pressed=true]){background:var(--bg)}
+.pg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:18px 0}
+#rest{display:block;margin:18px auto 0;background:var(--ok);color:#fff;border:0}
+@media(max-width:600px){.tabs button{padding:8px 7px;font-size:15px}.tabs #reset{font-size:13px}header,main{padding:10px 16px}.r{grid-template-columns:minmax(0,1fr) 184px}.r .m{grid-row:2;grid-column:1/-1}.word{min-height:240px}.key{display:none}}
+#lc{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.jp{margin:0;padding:0;list-style:none;font-size:clamp(19px,3.2vw,25px);font-weight:700;line-height:1.5}.jp li+li{font-size:.78em;font-weight:500}
+.word .say{min-height:40px;font-size:14px;padding:6px 14px}
+.pick.one{grid-template-columns:1fr}.nx{background:var(--ink);color:var(--bg)!important}
+.big3{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 40px;margin:22px 0}.big3 b{display:block;font:700 46px/1.1 "Schibsted Grotesk",sans-serif}
+#plan h2{font-size:clamp(26px,4.6vw,38px);line-height:1.2;margin:14px 0 6px}#plan h3{font-size:20px;margin:36px 0 8px}#plan p{margin:0 0 10px;max-width:44em}
+.opt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0}.opt button{padding:12px 6px;line-height:1.4;font-weight:500;font-size:14px}.opt b{display:block;font-size:18px}
+.opt [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.go2{background:var(--no);color:#fff;border-color:transparent;min-height:56px;padding:8px 30px;font-size:18px}
+#ch{display:flex;align-items:flex-end;height:190px;margin-top:18px;border-bottom:2px solid var(--ink)}#ch div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding-right:1px}#ch i{display:block}
+.kn{background:var(--no)}.kr{background:light-dark(#8d7a77,#a58e8a)}.ax{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:4px}
+.key2 i{display:inline-block;width:12px;height:12px;margin:0 6px 0 0}.key2 span{margin-right:18px;font-size:14px}
+ol.st{padding-left:1.3em;max-width:44em}ol.st li{margin-bottom:8px}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.opt{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{flex-wrap:wrap}}
+.opt.dl{grid-template-columns:repeat(4,minmax(0,1fr))}.dl label{font-size:13px;color:var(--sub);display:grid}.dl input{width:100%;padding:6px 8px;font-size:16px;color:var(--ink)}
+.ph{margin-bottom:22px;border-top:2px solid var(--ink)}.ph>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 18px;padding:13px 0;border-bottom:1px solid var(--line)}.ph strong{display:block;font-size:18px}.ph>div>b{font-size:17px}
+#bk h3{font-size:20px;margin:36px 0 8px}#bk p{margin:0 0 10px;max-width:44em}#iq{margin-bottom:12px}
+.sc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;margin:10px 0}.sc div{display:flex;align-items:center;gap:10px;font-size:15px}.sc i{height:24px;flex:none;border-radius:2px}
+@media(max-width:600px){.opt.dl{grid-template-columns:repeat(3,minmax(0,1fr))}.dl label{grid-column:1/-1}.ph>div{grid-template-columns:minmax(0,1fr)}}
+body.lock #bar,body.lock .cnt,body.lock .tabs,body.lock main>:not(#gate){display:none!important}
+#gate form{display:grid;gap:14px;max-width:420px;margin:7vh auto;padding:28px 24px;border:1px solid var(--line);border-radius:14px}#gate h2,#gate p{margin:0}
+#gate label{display:grid;gap:6px;font-weight:700;font-size:15px}#gate label.ck{display:flex;align-items:center;gap:10px;font-weight:400;min-height:44px}#gate .ck input{min-height:0;width:20px;height:20px}
+#gate input[type=password],#gate input[type=text]{font-size:18px;width:100%}#gate .go2{width:100%}#gm{color:light-dark(#b01f1b,#ff9d98);font-weight:700}#gm:empty{display:none}
+</style></head><body class="lock">
+<header><div class="top"><h1>英単語1500</h1><span id="save" role="status"></span></div>
+<div id="bar" aria-hidden="true"><i class="no" id="bn"></i><i class="ok" id="bo"></i></div>
+<div class="cnt" id="c1"><span>分からない<b id="cn">0</b></span><span>分かる<b id="co">0</b></span><span>まだ<b id="cu">1500</b></span></div><div class="cnt" id="c2" hidden></div>
+<div class="tabs"><button id="tm1">今日の暗記</button><button id="tp">計画</button><button id="tc">仕分け</button><button id="tl">一覧</button><button id="reset" disabled>仕分けをやり直す</button></div>
+<div id="ask" role="alertdialog" aria-labelledby="askt" hidden><p id="askt"></p><button id="yes" class="no">消してやり直す</button><button id="cancel">やめる</button></div></header>
+<main>
+<div id="gate"><form id="gf"><h2>合言葉を入れてください</h2><label for="gp">合言葉<input id="gp" type="password" autocomplete="current-password" required></label><label class="ck"><input type="checkbox" id="gs">合言葉を表示する</label><label class="ck"><input type="checkbox" id="gr" checked>この端末では次から省略する</label><p id="gm" role="alert"></p><button class="go2" id="gb">開く</button></form></div>
+<div id="learn" hidden><div id="lc"></div><div class="last"><span id="lh"></span><button id="lp" hidden>一時停止</button><button id="lu" hidden>1つ戻す</button></div></div>
+<div id="plan" hidden></div>
+<section id="bk" hidden><h3>記録の引っ越しと控え</h3><p>記録はこのブラウザの中だけにあります。別の端末で続けるときや、念のための控えには、書き出したファイルを使います。</p><div class="tools"><button id="exp">記録を書き出す</button><button id="imp">記録を読み込む</button><button id="lock">この端末の合言葉を忘れる</button><input type="file" id="fi" accept=".json,application/json" hidden></div>
+<div id="iq" hidden><p id="iqt"></p><button id="iy" class="no" style="color:#fff">読み込む</button> <button id="in">やめる</button></div><p id="im" role="status"></p></section>
+<div id="one"><div id="card"><p class="fin">単語を読み込んでいます…</p></div>
+<div class="last"><span id="last"></span><button id="pause" hidden>一時停止</button><button id="undo" disabled>1つ戻す</button></div><p class="hint key">キーボードでは ← 分からない、→ 分かる、Space 意味、Z 戻す、P 一時停止</p></div>
+<div id="all" hidden><div class="tools"><select id="flt" aria-label="表示する単語"><option value="a">すべて</option><option value="0">まだ</option><option value="1">分からない</option><option value="2">分かる</option></select><button id="hide">意味を表示</button><button id="copy">この一覧をコピー</button></div>
+<p class="hint" id="info" role="status"></p><textarea id="ta" hidden readonly rows="6" style="width:100%"></textarea><div id="list" class="hid"></div><button id="rest"></button><div class="pg"><button id="prev">前へ</button><select id="pn" aria-label="ページ"></select><button id="next">次へ</button></div></div>
+</main>
+<script type="module">
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// st[id]=[0:まだ 1:分からない 2:分かる, 更新時刻]
+const KEY='tango1500-sort',PG=50,NAME=['まだ','分からない','分かる'];
+let W=[],st={},cur=null,undo=[],see=false,page=0,view=[],tab='one';
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const v=id=>st[id]?.[0]||0;
+// 暗記 mem[id]=[段, 次の復習日, 更新時刻, 覚え始めた日, 忘れた回数]  計画 pl.goal=期限の日番号
+let mem={},pl={goal:Date.UTC(2027,0,25)/864e5,ts:0,extra:[0,0],from:0},touched=false;const L={on:false,ph:'',cur:null,q:[],g:[],ok:false,u:null,t:0,end:0};
+try{const o=JSON.parse(localStorage.getItem(KEY+'-mem'));if(o){mem=o.mem||{};pl={...pl,...o.pl}}}catch{}
+// 記録はこのブラウザの localStorage にだけ保存する
+const say=t=>$('save').textContent=t,data=()=>({app:'tango1500',st,mem,pl});
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem(KEY+'-mem',JSON.stringify({mem,pl}));say('このブラウザに保存済み')}catch{say('保存できません。記録を書き出してください')}}
+function put(id,x){st[id]=[x,Date.now()];keep()}
+function load(o){st=o.st||{};mem=o.mem||{};pl={...pl,...o.pl}}
+// ほかのタブで進めた分を取り込む
+addEventListener('storage',e=>{if(!e.key?.startsWith(KEY)||!W.length)return;try{const m=JSON.parse(localStorage.getItem(KEY+'-mem'))||{};load({st:JSON.parse(localStorage.getItem(KEY)),mem:m.mem,pl:m.pl});show(tab)}catch{}});
+
+function count(){const c=[0,0,0];for(const w of W)c[v(w[0])]++;$('cu').textContent=c[0];$('cn').textContent=c[1];$('co').textContent=c[2];$('reset').disabled=c[0]===W.length;$('bn').style.width=c[1]/15+'%';$('bo').style.width=c[2]/15+'%';if(tab==='learn'||tab==='plan')mcount()}
+// 5秒タイマー: 時間切れは「分からない」。10語続けて無反応なら止める
+const SEC=5,IDLE=10;let run=false,began=false,end=0,tick=0,miss=0,note='';
+const stop=()=>{clearInterval(tick);tick=0};
+function start(){stop();if(!run||!cur||see||tab!=='one'||document.hidden)return;end=Date.now()+SEC*1000;paint();tick=setInterval(()=>{if(Date.now()<end)return paint();
+  miss++;pick(1,true);if(miss>=IDLE&&cur)pause(IDLE+'語続けて答えがなかったので止めました。この'+IDLE+'語は「分からない」に入っています。')},50)}
+function paint(){const l=Math.max(0,end-Date.now()),b=$('tb');if(b){b.style.width=l/SEC/10+'%';$('ts').textContent='あと'+Math.ceil(l/1000)+'秒'}}
+function pause(t=''){if(!run)return;run=false;note=t;see=false;stop();card()}
+function resume(){touched=true;$('ask').hidden=true;run=began=true;miss=0;note='';see=false;card();start()}
+function go(id){const u=W.filter(w=>!v(w[0]));cur=id||u[Math.floor(Math.random()*u.length)]?.[0]||null;see=false;card();start()}
+function card(){$('pause').hidden=!run||!cur;$('undo').disabled=!undo.length;const l=undo.at(-1);$('last').innerHTML=l?`<b class="en">${esc(W[l.id-1][1])}</b> ${esc(W[l.id-1][2])}（${NAME[v(l.id)]}）`:'';
+ if(!cur){const i=info();$('card').innerHTML=`<div class="fin"><h2>1500語の仕分けが終わりました</h2><p>${i.p.length?`覚えるのは「分からない」の${i.p.length}語です。${pl.goal>=T?ds(pl.goal)+'までに覚えるため、':''}今日の新しい単語は${i.left}語です。`:'「分からない」の単語はありませんでした。'}</p><button data-x="show">分からない単語を見る</button> <button class="go2" data-x="learn">暗記を始める</button></div>`;return}
+ if(!run){$('card').innerHTML=`<div class="fin"><h2>${began?'一時停止中':'最初に1500語を仕分け'}</h2><p>${note||'5秒以内に答えなければ「分からない」に入り、次の単語へ進みます。単語はランダムな順に出ます。'}<br>${(n=>`残り<b>${n}語</b>、長くて約${Math.ceil(n*5/60)}分です。途中で止めても続きから始められます。`)(unsorted())}</p><button class="go" data-x="run">${began?'再開':'スタート'}</button></div>`;return}
+ const w=W[cur-1];$('card').innerHTML=`<div id="tm"><i id="tb"></i></div><div class="word"><span>${W.filter(x=>v(x[0])&&x[0]!==cur).length+1}語目 / 1500　<span id="ts">${see?'停止中':''}</span></span><p class="en" lang="en">${esc(w[1])}</p><div id="mean">${see?esc(w[2]):'<button data-x="see">意味を見る</button>'}</div></div><div class="pick"><button class="no" data-p="1">分からない</button><button class="ok" data-p="2">分かる</button></div>`}
+function pick(x,auto){if(!cur||!run)return;if(!auto)miss=0;undo.push({id:cur,s:v(cur)});put(cur,x);count();go()}
+function back(){const u=undo.pop();if(!u)return;miss=0;put(u.id,u.s);count();go(u.id)}
+function meaning(){if(cur&&run){miss=0;see=!see;card();see?stop():start()}}
+
+// ---- 暗記 ----
+const day=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),IV=[0,1,3,7,14,30,60,120],DONE=4,MAX=100,FIN=4,speak='speechSynthesis'in window;
+let T=day();
+const ds=(n,o={month:'long',day:'numeric'})=>new Date(n*864e5).toLocaleDateString('ja-JP',{timeZone:'UTC',...o});
+const pool=()=>W.filter(w=>v(w[0])===1).map(w=>w[0]),box=id=>mem[id]?.[0]??-1,mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const first=()=>unsorted()?'one':'learn';
+const newT=p=>p.filter(id=>box(id)>=0&&mem[id][3]===T).length;
+// 新しい単語を止める日: 期限の14日前。1日40語を超えるなら7日前まで延ばす
+const tail=(f,goal)=>{for(let t=14;t>7;t--)if(goal-t-T>0&&Math.ceil(f/(goal-t-T))<=40)return t;return 7},perDay=(f,goal)=>Math.ceil(f/Math.max(1,goal-tail(f,goal)-T));
+// 総仕上げ: 期限前の5日間に、全単語をもう一度ずつ確かめる
+const seenDay=id=>day(new Date(mem[id][2])),due=id=>{const s=mem[id],w=pl.goal-FIN+id%5;return s[0]>0&&T<=pl.goal&&seenDay(id)<pl.goal-FIN?Math.min(s[1],w):s[1]};
+// 仕分けの残り。0になるまで暗記は始まらない
+const unsorted=()=>W.reduce((a,w)=>a+(v(w[0])?0:1),0);
+function info(){const p=pool(),fresh=p.filter(id=>box(id)<0),n=newT(p),ex=pl.extra[0]===T?pl.extra[1]:0,un=unsorted(),want=perDay(fresh.length+n-Math.min(n,ex),pl.goal);if(un)return{p,fresh,want,un,left:0,due:[]};
+ return{p,fresh,want,un,left:Math.max(0,Math.min(fresh.length,Math.min(MAX,want)+ex-n)),due:p.filter(id=>box(id)===0||box(id)>0&&due(id)<=T)}}
+function mcount(){const c=[0,0,0];for(const id of pool()){const b=box(id);c[b<0?0:b<DONE?1:2]++}const n=Math.max(1,c[0]+c[1]+c[2]);
+ $('c2').innerHTML=`<span>覚えた<b>${c[2]}</b></span><span>覚え中<b>${c[1]}</b></span><span>これから<b>${c[0]}</b></span>`;$('bo').style.width=c[2]/n*100+'%';$('bn').style.width=c[1]/n*100+'%'}
+const msave=keep;
+function psave(){pl.ts=Date.now();keep()}
+const mins=(r,n)=>Math.max(1,Math.round((r*7+n*30)/60));
+const lstop=()=>{clearInterval(L.t);L.t=0};
+const jp=id=>'<ul class="jp">'+W[id-1][2].split('；').map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+const sayB=speak?'<button class="say" data-l="say">発音</button>':'';
+function talk(){if(!speak||!L.cur)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(W[L.cur-1][1]);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch{}}
+function idle(){lstop();L.on=false;L.cur=null;L.u=null;$('lp').hidden=$('lu').hidden=true;$('lh').textContent='';const i=info(),box1=h=>$('lc').innerHTML='<div class="fin">'+h+'</div>';mcount();
+ if(i.un)return box1(`<h2>まず1500語の仕分けを終えましょう</h2><p>残り${i.un}語です。終わると、「分からない」の単語だけで暗記が始まります。</p><button class="go" data-l="sort">${i.un===1500?'仕分けを始める':'仕分けの続きへ'}</button>`);
+ if(!i.p.length)return box1('<h2>「分からない」の単語はありません</h2><p>1500語すべてが「分かる」に入っています。迷う単語があれば、一覧で「分からない」に変えられます。</p>');
+ if(i.due.length+i.left)return box1(`<h2>今日の暗記</h2><div class="big3"><span><b>${i.due.length}</b>復習</span><span><b>${i.left}</b>新しい単語</span><span><b>${mins(i.due.length,i.left)}分</b>目安</span></div>${i.want>MAX?`<p>期限に間に合わせるには1日${i.want}語が必要です。${MAX}語で止めています。計画で期限を見直してください。</p>`:''}<button class="go" data-l="go">始める</button>`);
+ const t=i.p.filter(id=>box(id)>0&&due(id)<=T+1).length;
+ box1(`<h2>今日の暗記が終わりました</h2><p>明日の復習は${t}語です。</p>${i.fresh.length?'<button data-l="more">新しい単語をあと5語</button>':''}`)}
+function lgo(){touched=true;L.on=true;L.q=mix(info().due);L.g=[];L.u=null;lnext()}
+function lnext(){lstop();L.cur=null;
+ if(!L.g.length&&!L.q.length){const i=info();L.g=mix(i.fresh).slice(0,Math.min(5,i.left));L.n=L.g.length;if(!L.n)return idle()}
+ if(L.g.length){L.ph='intro';L.cur=L.g[0]}else{L.ph='test';L.cur=L.q.shift()}
+ ldraw();if(L.ph==='intro')talk();else{L.end=Date.now()+SEC*1000;lpaint();L.t=setInterval(()=>Date.now()<L.end?lpaint():lans(false,true),50)}}
+function lpaint(){const l=Math.max(0,L.end-Date.now()),b=$('lb');if(b){b.style.width=l/SEC/10+'%';$('ls').textContent='あと'+Math.ceil(l/1000)+'秒'}}
+function ldraw(){const id=L.cur,w=W[id-1],P=L.ph,B=(k,c,t)=>`<button class="${c}" data-l="${k}">${t}</button>`;$('lp').hidden=false;$('lu').hidden=!L.u||P==='intro';
+ const lab=P==='intro'?`新しい単語 ${L.n-L.g.length+1} / ${L.n}`:P==='test'?'<span id="ls"></span>':L.ok?'意味は合っていましたか':L.late?'時間切れ':'もう一度あとで出ます';
+ $('lc').innerHTML=`<div id="tm"><i id="lb" style="width:${P==='test'?100:0}%"></i></div><div class="word"><span>${lab}</span><p class="en" lang="en">${esc(w[1])}</p><div style="min-height:110px;display:grid;gap:10px;justify-items:center;align-content:center">${P==='test'?'':jp(id)+sayB}</div></div>`+
+ (P==='intro'?`<div class="pick one">${B('seen','nx',L.g.length>1?'次の単語':'テストへ')}</div>`:P==='test'?`<div class="pick">${B('no','no','分からない')}${B('yes','ok','分かる')}</div>`:L.ok?`<div class="pick">${B('bad','no','違っていた')}${B('good','ok','合っていた')}</div>`:`<div class="pick one">${B('next','nx','次へ')}</div>`);
+ $('lh').textContent='今日の残り '+(L.q.length+info().left+(P==='test'||P==='ans'&&L.ok?1:0))+'語'}
+function lseen(){const id=L.cur;mem[id]=[0,T,Date.now(),T,mem[id]?.[4]||0];msave(id);L.g.shift();L.q.push(id);if(!L.g.length)mix(L.q);mcount();lnext()}
+function lset(good){const id=L.cur,s=mem[id];L.u={id,s:[...s],q:[...L.q]};const n=good?Math.min(7,s[0]+1):0;mem[id]=[n,T+IV[n],Date.now(),s[3],s[4]+(!good&&s[0]>0?1:0)];if(!good)L.q.splice(Math.min(4,L.q.length),0,id);msave(id);mcount()}
+function lans(ok,late=false){lstop();L.ph='ans';L.ok=ok;L.late=late;if(!ok)lset(false);ldraw();talk()}
+function lback(){const u=L.u;if(!u)return;lstop();mem[u.id]=u.s;u.s[2]=Date.now();msave(u.id);L.q=[u.id,...u.q];L.g=[];L.u=null;mcount();lnext()}
+function lpause(){if(L.on)idle()}
+function act(k){const P=L.ph;if(k==='say')talk();else if(k==='sort')nav('one');else if(k==='plan')nav('plan');else if(k==='go')lgo();
+ else if(k==='more'){const e=pl.extra[0]===T?pl.extra[1]:0,i=info(),n=newT(i.p);pl.extra=[T,e+Math.max(5,n+5-Math.min(MAX,i.want)-e)];psave();for(let g=0;g<60&&info().left<Math.min(5,i.fresh.length);g++)pl.extra[1]++;lgo()}
+ else if(!L.on)return;else if(k==='seen'&&P==='intro')lseen();else if(k==='yes'&&P==='test')lans(true);else if(k==='no'&&P==='test')lans(false);else if(k==='good'||k==='bad'){if(P==='ans'&&L.ok){lset(k==='good');lnext()}}else if(k==='next')lnext()}
+function lkey(e){if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key,b=[...$('lc').querySelectorAll('.pick button')];if(!L.on||!b.length)return;
+ if(k==='ArrowRight')b.at(-1).click();else if(k==='ArrowLeft'&&b[1])b[0].click();else if(k===' '&&!b[1])b[0].click();else if(k==='p'||k==='P')lpause();else if(k==='z'||k==='Z')lback();else return;e.preventDefault()}
+
+// ---- 計画 ----
+function sim(goal,f,old=true){const D=Math.max(1,goal-T+1),a=Array.from({length:D},()=>[0,0]),F=goal-FIN-T;let c=0;
+ const walk=(d,b,k,seen)=>{const w=F+k%5;if(seen<F)d=Math.min(d,w);while(d<D){d=Math.max(0,d);a[d][1]++;b=Math.min(7,b+1);let e=d+IV[b];if(d<F)e=Math.min(e,w);d=e}};
+ if(old)for(const id of pool()){const s=mem[id];if(s&&s[0]>=0)walk(s[1]-T,s[0],id,seenDay(id)-T)}
+ const n=Math.min(MAX,perDay(f,goal));for(let d=0;d<D&&f>0;d++){const k=Math.min(n,f);f-=k;a[d][0]=k;for(let j=0;j<k;j++)walk(d+1,1,c++,d)}return a}
+const peak=a=>Math.max(...a.map(x=>mins(x[1],x[0])));
+function plan(){const i=info(),U=i.un,f=i.fresh.length,N=i.p.length,past=pl.goal<T,goal=past?T+14:pl.goal,a=sim(goal,f),mx=Math.max(1,...a.map(x=>x[0]+x[1])),n=a[0][0],stop=goal-tail(f,goal)-1,iso=new Date(pl.goal*864e5).toISOString().slice(0,10),jan=[20,25,31].map(d=>Date.UTC(2027,0,d)/864e5).filter(d=>d>=T+8);
+ const known=!U;
+ $('plan').innerHTML=`<h2>${past?'期限の日を過ぎました':`${ds(goal)}までに1500語を覚える`}</h2><p>${past?'続けるなら新しい期限を選んでください。復習はこのまま続きます。':`あと${goal-T}日。`}${U?'最初に1500語を仕分けて、覚える単語を決めます。':`覚える単語は${N}語です。`}</p>
+ <div class="opt dl" role="group" aria-label="期限">${jan.map(d=>`<button data-goal="${d}" aria-pressed="${pl.goal===d}"><b>${ds(d)}</b></button>`).join('')}<label for="gd">ほかの日<input type="date" id="gd" value="${iso}" min="${new Date((T+8)*864e5).toISOString().slice(0,10)}"></label></div>
+ <h3>期限までの進め方</h3><div class="ph">
+ <div><b>${U?'最初に':'完了'}</b><span><strong>1500語を仕分ける</strong>${U?`残り${U}語。5秒ずつ使い切っても約${Math.ceil(U*5/60)}分です。1日で終えなくても、続きから始められます。`:`「分からない」が${N}語、「分かる」が${1500-N}語でした。`}</span></div>
+ ${f||!known?`<div><b>${known?ds(Math.max(T,stop))+'まで':'仕分けのあと'}</b><span><strong>新しい単語を覚える</strong>${known?`1日${n}語。前の日までの単語の復習も並行します。`:'仕分けが終わった日から始まります。1日の語数は「分からない」の数で決まります。'}</span></div>`:''}
+ <div><b>${ds(goal-FIN-1)}まで</b><span><strong>復習で固める</strong>翌日、3日後、7日後と間をあけて確かめます。</span></div>
+ <div><b>${ds(goal-FIN)}〜${ds(goal)}</b><span><strong>総仕上げ</strong>「分からない」だった全単語を、もう一度ずつテストします。</span></div></div>
+ <button class="go2" data-g="${U?'sort':'learn'}">${U?(U===1500?'仕分けを始める':'仕分けの続きへ'):'今日の暗記へ'}</button>
+ ${known?`<h3>1日ごとの語数</h3>${i.want>MAX?`<p>この期限だと1日${i.want}語が必要で、上限の${MAX}語では終わりません。期限を延ばしてください。</p>`:''}<p>いちばん多い日で約${peak(a)}分です。</p>
+ <div class="key2"><span><i class="kn"></i>新しい単語</span><span><i class="kr"></i>復習</span></div>
+ <div id="ch" role="img" aria-label="期限までの1日ごとの語数。最大${mx}語">${a.map((x,d)=>`<div title="${ds(T+d)} 新しい${x[0]}語、復習${x[1]}語"><i class="kn" style="height:${x[0]/mx*100}%"></i><i class="kr" style="height:${x[1]/mx*100}%"></i></div>`).join('')}</div><div class="ax"><span>今日</span><span>最大${mx}語</span><span>${ds(goal)}</span></div>`
+ :`<h3>「分からない」の数で変わる1日の量</h3><p>今日中に仕分けを終えた場合です。</p>${[300,600,900,1200].map(k=>{const x=sim(goal,k,false),m=peak(x);return`<div class="sc"><span>${k}語</span><div><i class="kn" style="width:${Math.min(100,m/1.5)*.55}%"></i>1日${x[0][0]}語、最大${m}分</div></div>`}).join('')}`}
+ <p class="hint" style="margin-top:8px">すべて覚えていた場合の目安です。忘れた単語の分だけ増えます。休んだ日の分は、残りの日に自動で割り直します。</p>
+ ${(k=>k.length?`<h3>よく忘れる単語</h3>${k.map(id=>`<div class="wk"><b class="en" lang="en">${esc(W[id-1][1])}</b><span>${esc(W[id-1][2])}</span><span>${mem[id][4]}回</span></div>`).join('')}`:'')(i.p.filter(id=>(mem[id]?.[4]||0)>=2).sort((x,y)=>mem[y][4]-mem[x][4]).slice(0,20))}`}
+let inc=null;
+const okState=o=>{const obj=x=>x&&typeof x==='object'&&!Array.isArray(x),rows=(x,n)=>obj(x)&&Object.entries(x).every(([k,a])=>+k>=1&&+k<=1500&&Array.isArray(a)&&a.length===n&&a.every(Number.isFinite));
+ return obj(o)&&o.app==='tango1500'&&rows(o.st,2)&&rows(o.mem||{},5)&&(!o.pl||obj(o.pl)&&(o.pl.goal===undefined||Number.isFinite(o.pl.goal))&&(o.pl.extra===undefined||Array.isArray(o.pl.extra)&&o.pl.extra.every(Number.isFinite)))};
+$('exp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(data())],{type:'application/json'})),a=document.createElement('a'),d=new Date();a.href=u;a.download=`tango1500-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);$('im').textContent='書き出しました。'};
+$('imp').onclick=()=>$('fi').click();
+$('fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!okState(o))throw 0;inc=o;const c=[0,0,0];for(const x of Object.values(o.st))c[x[0]]++;
+ $('iqt').textContent=`このファイルには「分からない」${c[1]}語、「分かる」${c[2]}語、暗記を始めた単語${Object.values(o.mem||{}).filter(x=>x[0]>=0).length}語が入っています。今の記録はこの内容に置き換わります。`;$('iq').hidden=false;$('im').textContent=''}catch{inc=null;$('iq').hidden=true;$('im').textContent='このファイルは読み込めませんでした。このページから書き出したファイルを選んでください。'}};
+$('iy').onclick=()=>{load(inc);inc=null;keep();$('iq').hidden=true;$('im').textContent='読み込みました。';show('plan')};
+$('in').onclick=()=>{inc=null;$('iq').hidden=true};
+const setGoal=g=>{if(!(g>=T+8))return;touched=true;pl.goal=g;psave();plan()};
+$('lc').onclick=e=>{const b=e.target.closest('[data-l]');if(b)act(b.dataset.l)};$('lp').onclick=lpause;$('lu').onclick=lback;
+$('plan').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.goal){const g=+b.dataset.goal;setGoal(g);$('plan').querySelector(`[data-goal="${g}"]`)?.focus()}else nav(b.dataset.g==='sort'?'one':'learn')};
+$('plan').addEventListener('change',e=>{if(e.target.id==='gd'&&e.target.value)setGoal(Date.parse(e.target.value)/864e5)});
+
+const filt=()=>{const f=$('flt').value;view=W.filter(w=>f==='a'||v(w[0])===+f).map(w=>w[0])};
+function rows(){const n=Math.max(1,Math.ceil(view.length/PG));page=Math.max(0,Math.min(page,n-1));const p=view.slice(page*PG,page*PG+PG);
+ $('list').innerHTML=p.map(id=>{const w=W[id-1],x=v(id);return`<div class="r"><span class="en" lang="en">${esc(w[1])}</span><span class="m">${esc(w[2])}</span><div class="two" data-id="${id}"><button class="no" data-p="1" aria-pressed="${x===1}">分からない</button><button class="ok" data-p="2" aria-pressed="${x===2}">分かる</button></div></div>`}).join('');
+ $('info').textContent=view.length?view.length+'語。もう一度押すと「まだ」に戻ります。':'ここに入る単語はまだありません。';$('copy').disabled=!view.length;
+ $('pn').innerHTML=Array.from({length:n},(_,i)=>`<option value="${i}">${i+1} / ${n}</option>`).join('');$('pn').value=page;$('prev').disabled=!page;$('next').disabled=page>=n-1;rest()}
+const restIds=()=>view.slice(page*PG,page*PG+PG).filter(id=>!v(id));
+function rest(){const k=restIds().length;$('rest').hidden=!k;$('rest').textContent=`このページの残り${k}語を「分かる」にする`}
+function turn(d){page=d;rows();scrollTo(0,0)}
+function show(t){$('ask').hidden=true;if(t!=='one')stop();run=false;note='';see=false;tab=t;lstop();L.on=false;T=day();const st2=t==='learn'||t==='plan';for(const[k,b]of[['learn','tm1'],['plan','tp'],['one','tc'],['all','tl']]){$(k).hidden=t!==k;$(b).setAttribute('aria-pressed',t===k)}$('reset').hidden=st2;$('c1').hidden=st2;$('c2').hidden=!st2;$('bk').hidden=t!=='plan';$('ta').hidden=true;if(!W.length)return;count();if(t==='learn')idle();else if(t==='plan')plan();else if(t==='all'){filt();rows()}else{undo=[];go()}}
+
+const shut=()=>{$('ask').hidden=true};
+$('reset').onclick=()=>{pause();const n=W.filter(w=>v(w[0])).length;$('askt').textContent=`分けた${n}語をすべて「まだ」に戻します。元には戻せません。暗記の記録は残り、もう一度「分からない」に入れた単語は続きから始まります。`;$('ask').hidden=false;$('cancel').focus()};
+$('cancel').onclick=()=>{shut();$('reset').focus()};
+$('yes').onclick=()=>{const now=Date.now();for(const w of W)if(v(w[0])){st[w[0]]=[0,now]}
+ keep();shut();undo=[];began=false;page=0;$('flt').value='a';count();show('one')};
+const nav=t=>{touched=true;show(t)};$('tm1').onclick=()=>nav('learn');$('tp').onclick=()=>nav('plan');$('tc').onclick=()=>nav('one');$('tl').onclick=()=>nav('all');$('undo').onclick=back;$('pause').onclick=()=>pause();
+let swiped=0;
+$('card').onclick=e=>{const b=e.target.closest('button');if(!b||Date.now()-swiped<400)return;if(b.dataset.p)pick(+b.dataset.p);else if(b.dataset.x==='see')meaning();else if(b.dataset.x==='run')resume();else if(b.dataset.x==='learn')nav('learn');else{$('flt').value='1';page=0;show('all')}};
+let sx=0,sy=0;$('card').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('card').addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(t.clientY-sy)){swiped=Date.now();pick(dx>0?2:1)}});
+$('flt').onchange=()=>{page=0;$('ta').hidden=true;filt();rows()};
+$('hide').onclick=()=>{const h=$('list').classList.toggle('hid');$('hide').textContent=h?'意味を表示':'意味を隠す'};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b){e.target.closest('.m')?.classList.toggle('see');return}
+ const d=b.parentNode,id=+d.dataset.id,p=+b.dataset.p;put(id,v(id)===p?0:p);for(const x of d.children)x.setAttribute('aria-pressed',+x.dataset.p===v(id));count();rest()};
+$('rest').onclick=()=>{for(const id of restIds())put(id,2);count();rows()};
+$('prev').onclick=()=>turn(page-1);$('next').onclick=()=>turn(page+1);$('pn').onchange=e=>turn(+e.target.value);
+$('copy').onclick=async()=>{const t=view.map(id=>W[id-1].join('\t')).join('\n');try{await navigator.clipboard.writeText(t);$('info').textContent=view.length+'語をコピーしました。'}catch{$('ta').hidden=false;$('ta').value=t;$('ta').select();$('info').textContent='下の欄を選んでコピーしてください。'}};
+addEventListener('keydown',e=>{if(!W.length)return;if(tab==='learn'){lkey(e);return}if(tab!=='one'||!$('ask').hidden||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;if(k==='ArrowLeft')pick(1);else if(k==='ArrowRight')pick(2);else if(k===' '){if(e.target.closest?.('button'))return;run?meaning():resume()}else if(k==='p'||k==='P')run?pause():resume();else if(k==='z'||k==='Z')back();else return;e.preventDefault()});
+addEventListener('visibilitychange',()=>{if(document.hidden){pause();lpause()}else if(T!==day()&&W.length&&(tab==='learn'||tab==='plan'))show(tab)});
+// ---- 合言葉 ----
+// 単語リストは PBKDF2 と AES-GCM で暗号化してある。端末に残すのは取り出せない形の鍵だけで、合言葉は残さない
+const un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const store=(mode,f)=>new Promise((ok,ng)=>{const o=indexedDB.open('tango1500-key',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>ng(o.error);o.onsuccess=()=>{const d=o.result,t=d.transaction('k',mode),q=f(t.objectStore('k'));t.oncomplete=()=>{d.close();ok(q.result)};t.onerror=t.onabort=()=>{d.close();ng(t.error)}}});
+let enc=null;
+const derive=async p=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un64(enc.salt),iterations:enc.iter},await crypto.subtle.importKey('raw',new TextEncoder().encode(p.normalize('NFKC').trim()),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
+async function unlock(key){const w=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(enc.iv)},key,un64(enc.data))));W=w;document.body.classList.remove('lock');$('gate').hidden=true;keep();show(first())}
+$('gs').onchange=e=>{$('gp').type=e.target.checked?'text':'password'};
+$('gf').onsubmit=async e=>{e.preventDefault();if(!enc||$('gb').disabled)return;$('gm').textContent='';$('gb').disabled=true;$('gb').textContent='確認しています…';
+ try{const k=await derive($('gp').value);await unlock(k);$('gp').value='';if($('gr').checked)await store('readwrite',s=>s.put({k,salt:enc.salt},'key')).catch(()=>{})}
+ catch(x){console.warn(x);if(!W.length){$('gm').textContent='合言葉が違います。もう一度入れてください。';$('gp').select()}}
+ $('gb').disabled=false;$('gb').textContent='開く'};
+$('lock').onclick=async()=>{await store('readwrite',s=>s.delete('key')).catch(()=>{});location.reload()};
+try{const r=await fetch('words.enc.json',{cache:'no-cache'});if(!r.ok)throw r.status;enc=await r.json();
+ const s=await store('readonly',s=>s.get('key')).catch(()=>null);if(s?.salt===enc.salt)await unlock(s.k).catch(()=>{});
+ if(!W.length)$('gp').focus()}catch(e){console.error(e);$('gm').textContent='単語リストを読み込めませんでした。ページを開き直してください。';$('gb').disabled=true}
+</script></body></html>
